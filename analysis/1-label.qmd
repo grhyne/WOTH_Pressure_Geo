@@ -10,7 +10,7 @@ This script will guide you through the tag labelling of pressure and/or accelera
 
 ```{r setup, message=FALSE}
 # Choose the id
-id <- "CV019"
+id <- "CT662"
 
 # Set the directory to the project root
 # see Working directory bullet point in https://bookdown.org/yihui/rmarkdown/notebook.html#executing-code
