@@ -1,0 +1,129 @@
+[
+  {
+    "id": "CV019",
+    "GeoPressureR_version": "3.9.1",
+    "tag_create": {
+      "settings": {
+        "model": "15.17920.8"
+      },
+      "temperature_external_file": "./data/raw-tag/CV019/CV019_23May25_142518.deg",
+      "pressure_file": "./data/raw-tag/CV019/CV019_23May25_142518.deg",
+      "light_file": "./data/raw-tag/CV019/CV019_23May25_142518.lux",
+      "manufacturer": "migratetech",
+      "directory": "./data/raw-tag/CV019",
+      "time_reference": null,
+      "time_shift": 0.0,
+      "time_drift": 0.0,
+      "assert_pressure": true
+    },
+    "tag_label": {
+      "file": "./data/tag-label/CV019-labeled.csv"
+    },
+    "tag_set_map": {
+      "extent": [-100.0, -75.0, 2.0, 36.0],
+      "scale": 4.0,
+      "known": [
+        {
+          "stap_id": 1.0,
+          "known_lat": 33.89285,
+          "known_lon": -83.36408
+        },
+        {
+          "stap_id": -1.0,
+          "known_lat": 33.89285,
+          "known_lon": -83.36408
+        }
+      ],
+      "include_stap_id": null,
+      "include_min_duration": 0.0
+    },
+    "geopressure_map": {
+      "max_sample": 100.0,
+      "margin": 20.0,
+      "keep_mask": true,
+      "keep_mask_split": false,
+      "thr_mask": 0.95,
+      "timeout": 300.0,
+      "workers": 8,
+      "era5_dataset": "single-levels",
+      "compute_known": false,
+      "sd": 0.5,
+      "log_linear_pooling_weight": "function (n) \n4 * log(n)/n",
+      "keep_mse": true
+    },
+    "provenance": {
+      "geopressure_map": {
+        "GeoPressureR": "3.9.1",
+        "date": "2026-12-11T14:53:34Z",
+        "source": "GeoPressureAPI",
+        "era5_dataset": "single-levels",
+        "altitude_formula": null,
+        "api": [
+          {
+            "code": {
+              "commit": null,
+              "deployedAt": null,
+              "service": "geopressureapi-map",
+              "revision": "geopressureapi-map-00030-cd7",
+              "sourceHash": "c28246594ece",
+              "startedAt": "2026-12-11T14:41:25Z"
+            },
+            "era5": {
+              "dataset": "single-levels",
+              "collections": [
+                "ECMWF/ERA5/HOURLY"
+              ],
+              "geopotential": [
+                "ECMWF/ERA5/HOURLY/20200101T00"
+              ],
+              "lastHour": "2026-12-05T22:00:00Z",
+              "cell": "centre"
+            },
+            "altitude": {
+              "formula": "standard",
+              "lapseRate": "-6.5 K/km"
+            },
+            "dem": {
+              "asset": "projects/earthimages4unil/assets/PostDocProjects/rafnuss/GLO_minMax_reduced",
+              "factor": 4
+            }
+          }
+        ]
+      },
+      "graph_add_wind": {
+        "GeoPressureR": "3.9.1",
+        "date": "2026-12-11T15:23:09Z",
+        "source": "cds",
+        "era5_dataset": "pressure-levels",
+        "altitude_formula": null,
+        "api": null
+      }
+    },
+    "graph_create": {
+      "thr_likelihood": 0.9,
+      "thr_gs": 100.0,
+      "likelihood": "map_pressure"
+    },
+    "graph_set_movement": {
+      "type": "as",
+      "method": "power",
+      "low_speed_fix": 15.0,
+      "zero_speed_ratio": 1.0,
+      "bird": {
+        "scientific_name": "Hylocichla mustelina",
+        "mass": 0.0501,
+        "body_frontal_area": 0.00205253264875302,
+        "wing_span": 0.27156,
+        "wing_aspect": 6.88365019011407
+      },
+      "power2prob": "function (power) \n(1/power)^3"
+    },
+    "graph_add_wind": {
+      "thr_as": "Inf",
+      "constant_speed": "groundspeed",
+      "rounding_interval": 60.0,
+      "pressure_source": "provided",
+      "file": "function (stap_id, tag_id) \n{\n    glue::glue(\"./data/wind/{tag_id}/{tag_id}_{stap_id}.nc\")\n}"
+    }
+  }
+]

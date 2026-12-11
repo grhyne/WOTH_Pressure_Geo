@@ -1,0 +1,8 @@
+"0","tag <- tag_create(
+  id,
+  crop_start = config::get(""tag_create"", id)$crop_start,
+  crop_end = config::get(""tag_create"", id)$crop_end
+)
+"
+"2","Error: Path './data/raw-tag/CV019' does not exist
+"

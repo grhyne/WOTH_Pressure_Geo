@@ -9,12 +9,15 @@ This script will guide you through the tag labelling of pressure and/or accelera
 
 
 ```{r setup, message=FALSE}
+#install.packages("remotes")
+#remotes::install_github("GeoPressure/GeoPressureR")
+
 # Choose the id
-id <- "CT662"
+id <- "CV019"
 
 # Set the directory to the project root
 # see Working directory bullet point in https://bookdown.org/yihui/rmarkdown/notebook.html#executing-code
-knitr::opts_knit$set(root.dir = here::here())
+#knitr::opts_knit$set(root.dir = here::here())
 # Alternatively, you can change the global RStudio settings in menu "Tools/Global Options...", on the "R Markdown" panel, choose "Project" for "Evaluate chunks in directory:"
 #setwd("~/GitHub/WOTH_Pressure_Geo")
 library(GeoPressureR)
