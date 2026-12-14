@@ -185,9 +185,14 @@ plot(pkg, "map")
 write_gldp(pkg, "data/datapackage")
 
 
+keyring::key_set("grhyne")
+pkg <- read_zenodo(
+  "10.5281/zenodo.25097370",
+  draft = TRUE, # Draft record
+  sandbox = TRUE # Remove if using production Zenodo
+)
 
-
-
+validate_gldp(pkg)
 
 
 
